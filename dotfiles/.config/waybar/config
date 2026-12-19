@@ -1,10 +1,7 @@
 {
     "layer": "bot", // Waybar at top layer
     "position": "top", // Waybar at the top of your screen
-    "height": 30, // Waybar height
-    "margin-top": 6,
-    "margin-left": 8,
-    "margin-right": 8,
+    "height": 24, // Waybar height
     //"width": 1366, // Waybar width
     "modules-left": [
         "custom/arch-updates"
@@ -16,29 +13,17 @@
     ],
     "modules-right": [
         "mpris",
-        "group/status",
-        "group/power",
+        "custom/sysmon",
+        "custom/pipewire",
+        "custom/jamesDSP",
+        "pulseaudio",
+        "network",
+        "custom/battery-limit",
+        "battery",
+        "bluetooth",
         "hyprland/language",
         "clock"
     ],
-    "group/status": {
-        "orientation": "horizontal",
-        "modules": [
-            "custom/sysmon",
-            "custom/pipewire",
-            "custom/jamesDSP",
-            "pulseaudio",
-            "network",
-            "bluetooth"
-        ]
-    },
-    "group/power": {
-        "orientation": "horizontal",
-        "modules": [
-            "custom/battery-limit",
-            "battery"
-        ]
-    },
     "mpris": {
         "format": "{player_icon} {dynamic}",
         "format-paused": "{status_icon} <i>{dynamic}</i>",
@@ -111,9 +96,7 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": "󱐋 {capacity}%",
-        "tooltip-format": "{capacity}% - {timeTo}",
+        "format": "{icon} ",
         "format-icons": [
             "",
             "",
