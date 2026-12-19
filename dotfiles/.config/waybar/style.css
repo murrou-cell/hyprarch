@@ -140,11 +140,19 @@ menuitem {
 } */
 
 
-#custom-weather.alert-yellow { color: #f1c40f; }
-#custom-weather.alert-orange { color: #e67e22; }
-#custom-weather.alert-red    { color: #e74c3c; }
+#custom-weather {
+    background: rgba(30, 30, 46, 0.88);
+    border-radius: 12px;
+    padding: 0 14px;
+    margin: 3px 6px;
+    font-size: 14px;
+}
 
-#custom-weather.ok { color: #aaffaa; }
+#custom-weather.ok { color: #a6e3a1; }
+#custom-weather.alert-yellow { color: #f9e2af; }
+#custom-weather.alert-orange { color: #fab387; }
+#custom-weather.alert-red { color: #f38ba8; }
+
 #custom-launcher,
 #custom-close {
     padding: 0 12px;
