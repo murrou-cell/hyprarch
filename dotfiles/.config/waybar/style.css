@@ -8,148 +8,103 @@
 
 window#waybar {
     background: transparent;
-    color: white;
+    color: #cdd6f4;
 }
 
-#window {
-    font-weight: bold;
-    font-family: "Ubuntu";
+/* shared pill look */
+#workspaces,
+#tray,
+#custom-weather,
+#custom-arch-updates,
+#mpris,
+#language,
+#clock,
+#status,
+#power {
+    background: rgba(30, 30, 46, 0.88);
+    border-radius: 12px;
+    padding: 0 12px;
+    margin: 0 4px;
 }
 
-/*
-#workspaces {
-    padding: 0 5px;
+#custom-sysmon,
+#custom-pipewire,
+#custom-jamesDSP,
+#pulseaudio,
+#network,
+#bluetooth,
+#custom-battery-limit,
+#battery {
+    padding: 0 7px;
+    background: transparent;
 }
-*/
+
+#workspaces { padding: 0 6px; }
 
 #workspaces button {
     padding: 0 5px;
     background: transparent;
-    color: white;
-    border-top: 2px solid transparent;
+    color: #6c7086;
+    transition: all 0.2s ease;
 }
 
+#workspaces button.active,
 #workspaces button.focused {
-    /* color: #c9545d; */
-    color: green;
-    border-top: 2px solid #c9545d;
+    color: #cba6f7;
 }
 
-#mode {
-    background: #64727D;
-    border-bottom: 3px solid white;
+#workspaces button:hover {
+    background: transparent;
+    color: #f5c2e7;
 }
 
-#clock,
-#battery,
-#custom-battery-limit,
-#cpu,
-#memory,
-#network,
-#pulseaudio,
-#custom-spotify,
-#tray,
-#mode {
-    padding: 0 3px;
-    margin: 0 2px;
+#clock { font-weight: bold; color: #cdd6f4; }
+#language { color: #89b4fa; }
+#custom-arch-updates { color: #89b4fa; }
+#pulseaudio { color: #cdd6f4; }
+#pulseaudio.muted { color: #6c7086; }
+#network { color: #a6e3a1; }
+#network.disconnected { color: #f38ba8; }
+#bluetooth { color: #89b4fa; }
+#custom-sysmon { color: #bac2de; }
+
+#custom-battery-limit { color: #a6e3a1; font-weight: bold; }
+#custom-battery-limit.full { color: #f9e2af; }
+
+#battery { color: #cdd6f4; }
+#battery.charging { color: #a6e3a1; }
+#battery.warning:not(.charging) { color: #f9e2af; }
+#battery.critical:not(.charging) {
+    color: #f38ba8;
+    animation: blink 0.8s linear infinite alternate;
 }
-
-#clock {
-    font-weight: bold;
-}
-
-#battery {}
-
-#battery icon {
-    color: red;
-}
-
-#battery.charging {}
 
 @keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: black;
-    }
+    to { color: #ffffff; }
 }
 
-#battery.warning:not(.charging) {
-    color: white;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
+#custom-weather.ok { color: #a6e3a1; }
+#custom-weather.alert-yellow { color: #f9e2af; }
+#custom-weather.alert-orange { color: #fab387; }
+#custom-weather.alert-red { color: #f38ba8; }
 
-#cpu {}
+#mpris { color: #cdd6f4; border-bottom: 1px solid transparent; }
+#mpris.playing { border-bottom: 1px solid #f38ba8; }
+#mpris.paused { color: #7f849c; }
 
-#memory {}
+#custom-launcher,
+#custom-close { padding: 0 12px; }
 
-#network {}
-
-#network.disconnected {
-    background: #f53c3c;
-}
-
-#pulseaudio {}
-
-#pulseaudio.muted {}
-
-#custom-spotify {
-    color: rgb(102, 220, 105);
-}
-
-#tray {}
-
-
-/* #custom-ScrollMPRIS.paused, */
-
-#mpris, #custom-ScrollMPRIS {
-    padding: 0 12px;
-    margin: 4px 6px;
-    background: rgba(30, 30, 46, 0.9);
+tooltip {
+    background: rgba(30, 30, 46, 0.96);
+    border: 1px solid #45475a;
     border-radius: 10px;
-    color: #cdd6f4;
-    border-bottom: 1px solid transparent;
 }
-
-#mpris.playing, #custom-ScrollMPRIS.playing {
-    border-bottom: 1px solid #f38ba8;
-}
-#mpris.paused, #custom-ScrollMPRIS.paused {
-    border-bottom: 1px solid transparent;
-}
+tooltip label { color: #cdd6f4; padding: 2px 4px; }
 
 menu {
-    border-radius: 15px;
-    background: black;
-    color: white;
+    border-radius: 12px;
+    background: #1e1e2e;
+    color: #cdd6f4;
 }
-menuitem {
-    border-radius: 15px;
-}
-
-/* OPTIONAL */
-/* #custom-jamesDSP {
-  padding: 0 10px;
-}
-
-#custom-jamesDSP tooltip {
-  font-size: 12px;
-} */
-
-
-#custom-weather.alert-yellow { color: #f1c40f; }
-#custom-weather.alert-orange { color: #e67e22; }
-#custom-weather.alert-red    { color: #e74c3c; }
-
-#custom-weather.ok { color: #aaffaa; }
-#custom-launcher,
-#custom-close {
-    padding: 0 12px;
-}
-
-#custom-battery-limit.full {
-    color: #e5c07b;
-}
+menuitem { border-radius: 8px; }
