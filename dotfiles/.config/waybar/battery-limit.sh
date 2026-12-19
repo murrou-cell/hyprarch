@@ -9,7 +9,7 @@ if [[ "${1:-}" == toggle ]]; then
 fi
 v=$(cat "$B" 2>/dev/null) || exit 0
 if (( v < 100 )); then
-	printf '{"text":"%s%%","class":"limited","tooltip":"Charge limit %s%% (click for full charge)"}\n' "$v" "$v"
+	printf '{"text":"max %s%%","class":"limited","tooltip":"Charge limit %s%% (click for full charge)"}\n' "$v" "$v"
 else
-	printf '{"text":"100%%","class":"full","tooltip":"No charge limit (click to limit to 80%%)"}\n'
+	printf '{"text":"max 100%%","class":"full","tooltip":"No charge limit (click to limit to 80%%)"}\n'
 fi
