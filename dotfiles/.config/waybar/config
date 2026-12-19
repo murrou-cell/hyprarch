@@ -18,6 +18,7 @@
         "custom/jamesDSP",
         "pulseaudio",
         "network",
+        "custom/battery-limit",
         "battery",
         "bluetooth",
         "hyprland/language",
@@ -78,6 +79,15 @@
     "clock": {
         "format-alt": "{:%Y-%m-%d}",
         "tooltip-format": "{:%A, %B %d, %Y}"
+    },
+    "custom/battery-limit": {
+        "format": "{text}",
+        "exec": "~/.config/waybar/battery-limit.sh",
+        "on-click": "~/.config/waybar/battery-limit.sh toggle",
+        "return-type": "json",
+        "interval": 60,
+        "signal": 9,
+        "tooltip": true
     },
     "battery": {
         "bat": "BAT0",

@@ -1,0 +1,10 @@
+[Unit]
+Description=Apply persistent battery charge limit
+After=multi-user.target suspend.target hibernate.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/battery-limit apply
+
+[Install]
+WantedBy=multi-user.target suspend.target hibernate.target
