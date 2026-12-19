@@ -97,6 +97,9 @@
             "critical": 15
         },
         "format": "{icon} ",
+        "tooltip-format": "{capacity}% - {timeTo}",
+        "tooltip-format-plugged": "{capacity}% - plugged in",
+        "tooltip-format-full": "{capacity}% - full",
         "format-icons": [
             "",
             "",
