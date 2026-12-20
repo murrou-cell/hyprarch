@@ -1,10 +1,10 @@
 [Unit]
-Description=Apply persistent battery charge limit
-After=multi-user.target suspend.target hibernate.target
+Description=Battery charge limit: apply the cap and drain to it on AC
 
 [Service]
-Type=oneshot
-ExecStart=/usr/local/bin/battery-limit apply
+Type=simple
+ExecStart=/usr/local/bin/battery-limit watch
+Restart=on-failure
 
 [Install]
-WantedBy=multi-user.target suspend.target hibernate.target
+WantedBy=multi-user.target

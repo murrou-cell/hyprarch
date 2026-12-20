@@ -1,20 +1,33 @@
 #!/usr/bin/env bash
-# Root helper: set or read the BAT0 charge limit (80 = 75-80%, 100 = off).
+# Root helper: set or read the BAT0 charge limit (80 = 75-80%, 100 = off); "watch" drains to the cap on AC.
 set -euo pipefail
 B=/sys/class/power_supply/BAT0
+AC=/sys/class/power_supply/ADP1/online
 S=/var/lib/battery-limit/mode
+mode() { cat "$S" 2>/dev/null || echo 80; }
+behaviour() { [[ -w $B/charge_behaviour ]] && echo "$1" > "$B/charge_behaviour" || true; }
 apply() {
 	case "$1" in
 		80) end=80; start=75 ;;
-		100) end=100; start=0 ;;
-		*) echo "usage: battery-limit set 80|100 | apply | status" >&2; exit 2 ;;
+		100) end=100; start=0; behaviour auto ;;
+		*) echo "usage: battery-limit set 80|100 | apply | watch | status" >&2; exit 2 ;;
 	esac
 	echo "$end" > "$B/charge_control_end_threshold"
 	echo "$start" > "$B/charge_control_start_threshold"
 }
+# Above the cap on AC, run from the battery until it reaches the cap, then hand back to the firmware limit.
+watch_tick() {
+	local m cap ac
+	m=$(mode); apply "$m"
+	[[ $m == 80 ]] || return 0
+	cap=$(cat "$B/capacity"); ac=$(cat "$AC" 2>/dev/null || echo 0)
+	if [[ $ac == 1 ]] && (( cap > 80 )); then behaviour force-discharge; else behaviour auto; fi
+}
 case "${1:-}" in
-	set) apply "${2:-}"; mkdir -p "${S%/*}"; echo "$2" > "$S" ;;
-	apply) apply "$(cat "$S" 2>/dev/null || echo 80)" ;;
+	set) apply "${2:-}"; mkdir -p "${S%/*}"; echo "$2" > "$S"; [[ $2 == 100 ]] || behaviour auto ;;
+	apply) apply "$(mode)" ;;
+	watch) trap 'behaviour auto' EXIT; trap 'exit 0' TERM INT
+		while true; do watch_tick; sleep 15; done ;;
 	status) cat "$B/charge_control_end_threshold" ;;
-	*) echo "usage: battery-limit set 80|100 | apply | status" >&2; exit 2 ;;
+	*) echo "usage: battery-limit set 80|100 | apply | watch | status" >&2; exit 2 ;;
 esac

@@ -8,5 +8,5 @@ install -m 0440 "$d/battery-limit.sudoers" /etc/sudoers.d/battery-limit
 visudo -cf /etc/sudoers.d/battery-limit
 systemctl daemon-reload
 systemctl enable battery-limit.service
-systemctl start battery-limit.service
+systemctl restart battery-limit.service
 /usr/local/bin/battery-limit status
