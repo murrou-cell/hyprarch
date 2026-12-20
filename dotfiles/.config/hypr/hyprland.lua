@@ -11,7 +11,9 @@ local mainMod     = "SUPER"
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprpaper & swayosd-server & swaync & hypridle & waybar & solaar & ~/.config/hypr/scripts/osk-tablet-mode.py")
+    hl.exec_cmd("hyprpaper & swaync & hypridle & waybar & solaar & ~/.config/hypr/scripts/osk-tablet-mode.py")
+    -- Respawn the OSD server if it ever dies
+    hl.exec_cmd("bash -c 'while true; do swayosd-server; sleep 1; done'")
 end)
 
 hl.env("XCURSOR_SIZE", "24")
